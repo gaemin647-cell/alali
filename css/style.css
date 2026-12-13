@@ -202,10 +202,17 @@ fieldset { min-inline-size: 0; }
 body { background: var(--game-panel); }
 .site { position: relative; }
 .board { background: #2e1d16; }
-.game { position: relative; height: calc(100svh - var(--header-h)); min-height: 520px; isolation: isolate; overflow: hidden; }
+/* 게임 화면의 가로 세로 1%를 변수로 두고, 안의 크기는 모두 이 값으로 계산한다 */
+.game {
+  --gw: 100vw;
+  --gh: max(520px, calc(100svh - var(--header-h)));
+  --cw: calc(var(--gw) / 100);
+  --ch: calc(var(--gh) / 100);
+  position: relative; height: calc(100svh - var(--header-h)); min-height: 520px; isolation: isolate; overflow: hidden;
+}
 
 /* ---------- rooms and stage ---------- */
-.room { position: absolute; inset: 0; overflow: hidden; container-type: size; background: #6b4230; }
+.room { position: absolute; inset: 0; overflow: hidden; background: #6b4230; }
 
 /* the stage keeps the picture ratio and covers the room, so every sprite can use picture percentages */
 .stage {
@@ -213,7 +220,7 @@ body { background: var(--game-panel); }
   position: absolute;
   left: 50%;
   top: 50%;
-  width: max(100cqw, 100cqh * var(--ratio));
+  width: max(var(--gw), calc(var(--gh) * var(--ratio)));
   aspect-ratio: 1456 / 816;
   transform: translate(-50%, -50%);
 }
@@ -262,7 +269,7 @@ body { background: var(--game-panel); }
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: clamp(70px, 11.5cqh, 128px);
+  min-height: clamp(70px, calc(11.5 * var(--ch)), 128px);
   padding: 16px 3.7%;
 }
 .line p {
@@ -458,7 +465,6 @@ body { background: var(--game-panel); }
   position: absolute;
   inset: 0;
   z-index: 2;
-  container-type: size;
   counter-reset: buy prep;
   font-family: var(--font-title);
   color: var(--game-ink);
@@ -481,7 +487,7 @@ body { background: var(--game-panel); }
   list-style: none;
   transform: translateX(-50%);
   font-family: var(--font-game);
-  font-size: clamp(11px, 1.15cqw, 20px);
+  font-size: clamp(11px, calc(1.15 * var(--cw)), 20px);
 }
 .cook-hud li {
   padding: .3em 1em;
@@ -506,8 +512,8 @@ body { background: var(--game-panel); }
 .cook:has(#sc-title:checked) .cook-hud { visibility: hidden; }
 
 /* 엄마와 레시피 쪽지 */
-.cook-mom, .cook-mom-laugh { position: absolute; left: 0; top: 22%; height: 54cqh; width: auto; pointer-events: none; animation: breathe 3.6s ease-in-out infinite; transform-origin: 50% 100%; }
-.cook-mom-laugh { left: 4%; top: 20%; height: 52cqh; opacity: 0; }
+.cook-mom, .cook-mom-laugh { position: absolute; left: 0; top: 22%; height: calc(54 * var(--ch)); width: auto; pointer-events: none; animation: breathe 3.6s ease-in-out infinite; transform-origin: 50% 100%; }
+.cook-mom-laugh { left: 4%; top: 20%; height: calc(52 * var(--ch)); opacity: 0; }
 .cook:has(#plate:checked):has(#sc-done:checked) .cook-mom { opacity: 0; }
 .cook:has(#plate:checked):has(#sc-done:checked) .cook-mom-laugh { opacity: 1; animation: grin-a .5s ease-out both; }
 
@@ -515,13 +521,13 @@ body { background: var(--game-panel); }
   position: absolute;
   right: 3%;
   top: 15%;
-  width: 22cqw;
-  padding: 1.1cqw 1.3cqw 1.3cqw;
-  border-radius: 1.2cqw;
+  width: calc(22 * var(--cw));
+  padding: calc(1.1 * var(--cw)) calc(1.3 * var(--cw)) calc(1.3 * var(--cw));
+  border-radius: calc(1.2 * var(--cw));
   background: linear-gradient(#0000 calc(2.05em - 1px), #e9d3a8 calc(2.05em - 1px) 2.05em) 0 .6em / 100% 2.05em, #fff9e5;
-  box-shadow: 0 .45cqw 0 var(--game-line), 0 1.2cqw 2.4cqw #3b231660;
+  box-shadow: 0 calc(.45 * var(--cw)) 0 var(--game-line);
   transform: rotate(1.5deg);
-  font-size: 1.12cqw;
+  font-size: calc(1.12 * var(--cw));
   line-height: 2.05;
   word-break: keep-all;
 }
@@ -542,15 +548,29 @@ body { background: var(--game-panel); }
   position: absolute;
   left: 50%;
   top: 12.5%;
-  width: min(46cqw, 63cqh);
+  --pwid: min(calc(46 * var(--cw)), calc(63 * var(--ch)));
+  --pw: calc(var(--pwid) / 100);
+  width: var(--pwid);
   aspect-ratio: 1;
   transform: translateX(-50%);
-  container-type: inline-size;
-  border-radius: min(2.4cqw, 4cqh);
+  border-radius: calc(5.2 * var(--pw));
   background: radial-gradient(circle at 50% 35%, #fffdf3, #fff3d4 70%);
-  box-shadow: 0 min(.7cqw, 1.2cqh) 0 var(--game-line), 0 2cqh 4cqh #2b170c66;
-  /* 판 자신의 cqw는 바깥 기준이라 판 크기에 맞춰 직접 계산한다 */
-  font-size: min(1.56cqw, 2.14cqh);
+  box-shadow: 0 calc(1.5 * var(--pw)) 0 var(--game-line);
+  font-size: calc(3.4 * var(--pw));
+}
+/* 판 아래 그림자: 흐린 타원 */
+.play::before {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -5%;
+  z-index: -1;
+  height: 8%;
+  border-radius: 50%;
+  background: #2b170c;
+  opacity: .45;
+  filter: blur(14px);
 }
 .scene, .stove { position: absolute; inset: 0; display: none; }
 .cook:has(#sc-title:checked) .scene-title,
@@ -586,7 +606,7 @@ body { background: var(--game-panel); }
   color: var(--color-white);
   cursor: pointer;
   font-family: var(--font-game);
-  font-size: 4.2cqw;
+  font-size: calc(4.2 * var(--pw));
   white-space: nowrap;
   transform: translateX(-50%);
   animation: go-bounce 1.4s ease-in-out infinite;
@@ -601,9 +621,9 @@ body { background: var(--game-panel); }
 /* ---------- 시작 ---------- */
 .scene-title { text-align: center; }
 .title-kicker { margin-top: 12%; font-weight: 800; color: var(--game-orange-dark); }
-.title-name { margin: .1em 0 0; font-family: var(--font-game); font-weight: 400; font-size: 11cqw; line-height: 1.1; }
+.title-name { margin: .1em 0 0; font-family: var(--font-game); font-weight: 400; font-size: calc(11 * var(--pw)); line-height: 1.1; }
 .title-garlic { width: 40%; margin: 3% auto 0; animation: hop 1.6s ease-in-out infinite; }
-.go-start { bottom: 9%; font-size: 6cqw; }
+.go-start { bottom: 9%; font-size: calc(6 * var(--pw)); }
 
 /* ---------- 장보기 ---------- */
 .shop-paper {
@@ -613,15 +633,15 @@ body { background: var(--game-panel); }
   top: 6%;
   bottom: 17%;
   padding: 4% 7%;
-  border-radius: 2cqw;
+  border-radius: calc(2 * var(--pw));
   background: repeating-linear-gradient(#fffdf6 0 calc(12.5% - 1px), #e7d6b1 calc(12.5% - 1px) 12.5%);
-  box-shadow: 0 1cqw 0 #e4cfa2, 0 2cqw 4cqw #6b4a2e33;
+  box-shadow: 0 calc(1 * var(--pw)) 0 #e4cfa2;
   transform: rotate(-1.2deg);
 }
-.shop-paper h3 { margin: 0 0 1.5%; font-family: var(--font-game); font-weight: 400; font-size: 5.4cqw; text-align: center; }
+.shop-paper h3 { margin: 0 0 1.5%; font-family: var(--font-game); font-weight: 400; font-size: calc(5.4 * var(--pw)); text-align: center; }
 .shop-list { margin: 0; padding: 0; list-style: none; }
-.shop-list label { position: relative; display: flex; align-items: center; gap: 3cqw; height: 8.6cqw; cursor: pointer; font-weight: 700; }
-.shop-list img { width: 7.4cqw; height: 7.4cqw; object-fit: contain; }
+.shop-list label { position: relative; display: flex; align-items: center; gap: calc(3 * var(--pw)); height: calc(8.6 * var(--pw)); cursor: pointer; font-weight: 700; }
+.shop-list img { width: calc(7.4 * var(--pw)); height: calc(7.4 * var(--pw)); object-fit: contain; }
 .shop-list .tick { display: none; }
 .shop-list label:hover { color: var(--game-orange-dark); }
 .shop-list label:hover img { animation: hover-wiggle .45s ease-in-out infinite; }
@@ -662,7 +682,8 @@ body { background: var(--game-panel); }
 .cook:has(#buy-garlic:checked):has(#buy-soy:checked):has(#buy-maesil:checked):has(#buy-water:checked):has(#buy-broth:checked):has(#buy-pepper:checked) .go-shop { display: block; }
 
 /* ---------- 손질 ---------- */
-.cut-board { position: absolute; left: 3%; top: 17%; width: 94%; filter: drop-shadow(0 1.2cqw 1cqw #6b4a2e40); }
+.cut-board { position: absolute; left: 3%; top: 17%; width: 94%; }
+.scene-prep::before { content: ""; position: absolute; left: 8%; right: 8%; top: 63%; height: 9%; border-radius: 50%; background: #6b4a2e; opacity: .35; filter: blur(10px); }
 .prep-count { position: absolute; left: 5%; top: 4%; font-family: var(--font-game); color: var(--game-orange-dark); }
 .clove { position: absolute; width: 14%; aspect-ratio: 1; }
 .clove.big { width: 18%; }
@@ -672,14 +693,15 @@ body { background: var(--game-panel); }
 .clove-4 { left: 11%; top: 47%; }
 .clove-5 { left: 28%; top: 44%; }
 .clove-6 { left: 49%; top: 47%; }
-.clove img:not(.knife), .chili img:not(.knife) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; filter: drop-shadow(0 .6cqw .5cqw #6b4a2e55); }
+.clove img:not(.knife), .chili img:not(.knife) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.clove::before, .chili::before { content: ""; position: absolute; left: 14%; right: 14%; bottom: -4%; height: 16%; border-radius: 50%; background: #6b4a2e; opacity: .3; filter: blur(4px); }
 .c-tip { clip-path: inset(0 0 76% 0); opacity: 0; }
 .c-trim, .c-half, .chili-rings { display: none; }
 .hit { position: absolute; z-index: 3; inset: -12%; border-radius: 50%; cursor: pointer; }
 .hit-half { display: none; }
-.big-tag { position: absolute; left: 50%; top: -22%; transform: translateX(-50%); padding: .1em .5em; border-radius: 999px; background: #fff; box-shadow: 0 .2em 0 var(--game-line); font-size: 2.4cqw; font-weight: 800; white-space: nowrap; pointer-events: none; }
+.big-tag { position: absolute; left: 50%; top: -22%; transform: translateX(-50%); padding: .1em .5em; border-radius: 999px; background: #fff; box-shadow: 0 .2em 0 var(--game-line); font-size: calc(2.4 * var(--pw)); font-weight: 800; white-space: nowrap; pointer-events: none; }
 /* 칼: 마늘이나 고추 위에 올리면 나타나 톡톡 칼질하고, 재료도 들썩인다 */
-.knife { position: absolute; z-index: 4; left: 22%; top: -88%; width: 120%; opacity: 0; pointer-events: none; transform-origin: 80% 10%; filter: drop-shadow(.4cqw .8cqw .4cqw #3b231655); }
+.knife { position: absolute; z-index: 4; left: 22%; top: -88%; width: 120%; opacity: 0; pointer-events: none; transform-origin: 80% 10%; }
 .clove:has(.hit:hover) .knife,
 .chili:has(.hit:hover) .knife { opacity: 1; animation: knife-chop .32s ease-in-out infinite alternate; }
 .clove:has(.hit:hover) img:not(.knife),
@@ -721,12 +743,13 @@ body { background: var(--game-panel); }
 .cook:has(#slice-chili:checked) .chili :is(.hit, .chili-whole, .chili-hint) { display: none; }
 .cook:has(#slice-chili:checked) .chili-rings { display: block; animation: pop-in .35s ease-out both; }
 .chili .knife { left: 20%; top: -60%; width: 110%; }
-.chili-hint { position: absolute; left: 50%; top: 118%; transform: translateX(-50%); padding: .15em .6em; border-radius: 999px; background: #fff; box-shadow: 0 .2em 0 var(--game-line); color: #4f7a2a; font-size: 2.5cqw; font-weight: 800; white-space: nowrap; pointer-events: none; }
+.chili-hint { position: absolute; left: 50%; top: 118%; transform: translateX(-50%); padding: .15em .6em; border-radius: 999px; background: #fff; box-shadow: 0 .2em 0 var(--game-line); color: #4f7a2a; font-size: calc(2.5 * var(--pw)); font-weight: 800; white-space: nowrap; pointer-events: none; }
 .cook:has(#cut-1:checked):has(#cut-2:checked):has(#cut-3:checked):has(#cut-4:checked):has(#cut-5:checked):has(#cut-6:checked):has(#half-2:checked):has(#half-5:checked) .go-prep { display: block; }
 
 /* ---------- 냄비: 상태마다 다른 냄비 그림이 겹쳐 나타난다 ---------- */
 .pot { position: absolute; left: 5%; top: 6%; width: 66%; aspect-ratio: 1; }
-.pot-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 1.4cqw 1cqw #3b231655); }
+.pot-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.pot::before { content: ""; position: absolute; left: 12%; right: 12%; bottom: 5%; height: 12%; border-radius: 50%; background: #3b2316; opacity: .35; filter: blur(10px); }
 .pot-sauce, .pot-boil, .pot-garlic, .pot-glazed { opacity: 0; transition: opacity .6s; }
 .flame { position: absolute; left: 0; top: 14%; width: 100%; opacity: 0; transition: opacity .4s; pointer-events: none; }
 .cook:has(#heat-high:checked) .flame-high { opacity: 1; animation: flicker .25s ease-in-out infinite alternate; }
@@ -759,7 +782,7 @@ body { background: var(--game-panel); }
 @keyframes drop-in { 0% { opacity: 0; transform: translateY(-220%) scale(1.4); } 60% { opacity: 1; } 100% { opacity: 0; transform: scale(.7); } }
 @keyframes plop { 0% { opacity: 0; transform: translateY(-160%) scale(1.5); } 70% { opacity: 1; transform: translateY(4%) scale(.95); } 100% { opacity: 1; transform: none; } }
 .steam-puff { position: absolute; left: 25%; top: -18%; width: 50%; opacity: 0; mix-blend-mode: screen; pointer-events: none; }
-.burst { position: absolute; left: 50%; top: 4%; z-index: 5; display: none; padding: .1em .6em; border-radius: 999px; background: #fff; box-shadow: 0 .25em 0 var(--game-line); color: #d4513a; font-family: var(--font-game); font-size: 5cqw; transform: translateX(-50%); pointer-events: none; }
+.burst { position: absolute; left: 50%; top: 4%; z-index: 5; display: none; padding: .1em .6em; border-radius: 999px; background: #fff; box-shadow: 0 .25em 0 var(--game-line); color: #d4513a; font-family: var(--font-game); font-size: calc(5 * var(--pw)); transform: translateX(-50%); pointer-events: none; }
 .go-drop { top: 44%; bottom: auto; }
 .cook:has(#add-soy:checked):has(#add-maesil:checked):has(#add-water:checked):has(#add-broth:checked):has(#add-pepper:checked):not(:has(#heat-off:checked)) .steam-puff { animation: pot-steam 2.4s ease-out infinite; }
 .cook:has(#sc-sauce:checked):has(#add-soy:checked):has(#add-maesil:checked):has(#add-water:checked):has(#add-broth:checked):has(#add-pepper:checked):has(#heat-high:checked):not(:has(#drop-garlic:checked)) .burst { display: block; animation: burst-in .4s 1.6s both; }
@@ -783,9 +806,9 @@ body { background: var(--game-panel); }
 }
 
 /* 불 조절 */
-.knob { position: absolute; right: 3%; top: 8%; width: 24%; display: grid; gap: 2cqw; text-align: center; }
-.knob-label { font-family: var(--font-game); font-size: 3.4cqw; }
-.knob-btn { padding: .35em 0; border-radius: 999px; background: var(--color-white); box-shadow: 0 .3em 0 var(--game-line); cursor: pointer; font-family: var(--font-game); font-size: 3.6cqw; }
+.knob { position: absolute; right: 3%; top: 8%; width: 24%; display: grid; gap: calc(2 * var(--pw)); text-align: center; }
+.knob-label { font-family: var(--font-game); font-size: calc(3.4 * var(--pw)); }
+.knob-btn { padding: .35em 0; border-radius: 999px; background: var(--color-white); box-shadow: 0 .3em 0 var(--game-line); cursor: pointer; font-family: var(--font-game); font-size: calc(3.6 * var(--pw)); }
 .knob-btn:hover { background: #fff3cf; animation: hover-pulse .45s ease-in-out infinite; }
 .cook:has(#heat-off:checked) .k-off { background: #8b7a68; box-shadow: 0 .3em 0 #5f5143; color: #fff; }
 .cook:has(#heat-high:checked) .k-high { background: #e2582b; box-shadow: 0 .3em 0 #a83b18; color: #fff; }
@@ -802,11 +825,12 @@ body { background: var(--game-panel); }
   justify-content: space-around;
   align-items: flex-end;
   padding-bottom: 4%;
-  border-radius: 2cqw;
+  border-radius: calc(2 * var(--pw));
   background: linear-gradient(#0000 78%, #c98d58 78% 88%, #a46a3c 88%);
 }
-.ing { display: grid; justify-items: center; width: 18%; cursor: pointer; font-size: 2.8cqw; font-weight: 800; }
-.ing img { height: 13cqw; width: 100%; object-fit: contain; filter: drop-shadow(0 .6cqw .4cqw #3b231644); }
+.ing { position: relative; display: grid; justify-items: center; width: 18%; cursor: pointer; font-size: calc(2.8 * var(--pw)); font-weight: 800; }
+.ing img { height: calc(13 * var(--pw)); width: 100%; object-fit: contain; }
+.ing::before { content: ""; position: absolute; left: 22%; right: 22%; top: calc(11.6 * var(--pw)); height: calc(2 * var(--pw)); border-radius: 50%; background: #3b2316; opacity: .3; filter: blur(4px); }
 .ing span { margin-top: .2em; padding: 0 .5em; border-radius: 999px; background: #fff; box-shadow: 0 .2em 0 var(--game-line); white-space: nowrap; }
 .ing:hover img { animation: hover-hop .5s ease-in-out infinite; }
 .ing-soy { --tx: 26; }
@@ -821,25 +845,25 @@ body { background: var(--game-panel); }
 .cook:has(#add-pepper:checked) .ing-pepper { animation: pour 1.3s ease-in-out forwards; pointer-events: none; }
 @keyframes pour {
   0% { transform: none; }
-  40% { transform: translate(calc(var(--tx) * 1cqw), -46cqw) rotate(0); }
-  55%, 75% { transform: translate(calc(var(--tx) * 1cqw), -48cqw) rotate(-115deg); opacity: 1; }
-  100% { transform: translate(calc(var(--tx) * 1cqw), -46cqw) rotate(-115deg) scale(.6); opacity: 0; visibility: hidden; }
+  40% { transform: translate(calc(var(--tx) * calc(1 * var(--pw))), calc(-46 * var(--pw))) rotate(0); }
+  55%, 75% { transform: translate(calc(var(--tx) * calc(1 * var(--pw))), calc(-48 * var(--pw))) rotate(-115deg); opacity: 1; }
+  100% { transform: translate(calc(var(--tx) * calc(1 * var(--pw))), calc(-46 * var(--pw))) rotate(-115deg) scale(.6); opacity: 0; visibility: hidden; }
 }
 
 /* ---------- 졸이기 ---------- */
-.simmer-tools { position: absolute; right: 3%; top: 48%; width: 24%; display: grid; gap: 2cqw; }
-.tool { display: none; justify-items: center; padding: .4em .2em; border-radius: 2cqw; background: var(--color-white); box-shadow: 0 .3em 0 var(--game-line); cursor: pointer; font-size: 2.8cqw; font-weight: 800; text-align: center; }
+.simmer-tools { position: absolute; right: 3%; top: 48%; width: 24%; display: grid; gap: calc(2 * var(--pw)); }
+.tool { display: none; justify-items: center; padding: .4em .2em; border-radius: calc(2 * var(--pw)); background: var(--color-white); box-shadow: 0 .3em 0 var(--game-line); cursor: pointer; font-size: calc(2.8 * var(--pw)); font-weight: 800; text-align: center; }
 .tool:hover { background: #fff3cf; }
 .tool:hover img { animation: hover-wiggle .45s ease-in-out infinite; }
-.tool img { width: 70%; height: 9cqw; object-fit: contain; }
+.tool img { width: 70%; height: calc(9 * var(--pw)); object-fit: contain; }
 .cook:has(#heat-low:checked):has(#baste-0:checked) .b1,
 .cook:has(#heat-low:checked):has(#baste-1:checked) .b2,
 .cook:has(#heat-low:checked):has(#baste-2:checked) .b3,
 .cook:has(#baste-3:checked) .baste-done,
 .cook:has(#buy-chili:checked):has(#heat-low:checked):not(:has(#add-chili:checked)) .chili-btn { display: grid; }
 .baste-done { cursor: default; background: #ffe7a8; }
-.baste-meter { position: absolute; left: 7%; top: 70%; display: flex; gap: 1.4cqw; }
-.baste-meter span { position: relative; width: 8cqw; aspect-ratio: 1; }
+.baste-meter { position: absolute; left: 7%; top: 70%; display: flex; gap: calc(1.4 * var(--pw)); }
+.baste-meter span { position: relative; width: calc(8 * var(--pw)); aspect-ratio: 1; }
 .baste-meter img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .m-glazed { display: none; }
 .cook:has(#baste-1:checked, #baste-2:checked, #baste-3:checked) .m1 .m-raw,
@@ -852,7 +876,8 @@ body { background: var(--game-panel); }
 
 /* ---------- 완성: 빈 그릇 그림이 마늘조림 그릇 그림으로 바뀐다 ---------- */
 .dish { position: absolute; left: 15%; top: 5%; width: 70%; aspect-ratio: 1; }
-.bowl { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 1.4cqw 1cqw #3b231655); }
+.bowl { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.dish::before { content: ""; position: absolute; left: 10%; right: 10%; bottom: 0; height: 12%; border-radius: 50%; background: #3b2316; opacity: .35; filter: blur(10px); }
 .bowl-full { display: none; }
 .cook:has(#plate:checked) .bowl-empty { display: none; }
 .cook:has(#plate:checked) .bowl-full { display: block; animation: pop-in .5s ease-out both; }
@@ -872,11 +897,11 @@ body { background: var(--game-panel); }
   place-items: center;
   width: 25%;
   aspect-ratio: 1;
-  border: .8cqw solid #d4513a;
+  border: calc(.8 * var(--pw)) solid #d4513a;
   border-radius: 50%;
   color: #d4513a;
   font-family: var(--font-game);
-  font-size: 2.5cqw;
+  font-size: calc(2.5 * var(--pw));
   line-height: 1.2;
   text-align: center;
 }
@@ -886,12 +911,12 @@ body { background: var(--game-panel); }
 .cook:has(#plate:checked) .go-done { display: block; animation: appear .01s 1.6s both, go-bounce 1.4s 1.6s ease-in-out infinite; }
 
 /* ---------- 입맛 ---------- */
-.taste-picks { position: absolute; left: 6%; right: 6%; top: 5%; display: grid; gap: 2.2cqw; }
-.pick { display: flex; align-items: center; gap: 1.6cqw; margin: 0; padding: 0; border: 0; }
-.pick legend { float: left; width: 17%; padding: 0; font-family: var(--font-game); font-size: 3.6cqw; }
+.taste-picks { position: absolute; left: 6%; right: 6%; top: 5%; display: grid; gap: calc(2.2 * var(--pw)); }
+.pick { display: flex; align-items: center; gap: calc(1.6 * var(--pw)); margin: 0; padding: 0; border: 0; }
+.pick legend { float: left; width: 17%; padding: 0; font-family: var(--font-game); font-size: calc(3.6 * var(--pw)); }
 .pick label { cursor: pointer; }
 .pick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.pick span { display: block; padding: .3em .9em; border-radius: 999px; background: var(--color-white); box-shadow: 0 .25em 0 var(--game-line); font-size: 3.2cqw; font-weight: 800; }
+.pick span { display: block; padding: .3em .9em; border-radius: 999px; background: var(--color-white); box-shadow: 0 .25em 0 var(--game-line); font-size: calc(3.2 * var(--pw)); font-weight: 800; }
 .pick label:hover span { animation: hover-hop .5s ease-in-out infinite; }
 .pick input:checked + span { background: var(--game-orange); box-shadow: 0 .25em 0 var(--game-orange-dark); color: var(--color-white); }
 .pick input:focus-visible + span { outline: 3px solid var(--game-orange-dark); outline-offset: 2px; }
@@ -902,19 +927,19 @@ body { background: var(--game-panel); }
   top: 38%;
   bottom: 17%;
   padding: 3.4% 5%;
-  border-radius: 2.4cqw;
+  border-radius: calc(2.4 * var(--pw));
   background: #fffdf6;
-  box-shadow: 0 1cqw 0 #e4cfa2, 0 2cqw 4cqw #6b4a2e33;
-  font-size: 2.8cqw;
+  box-shadow: 0 calc(1 * var(--pw)) 0 #e4cfa2;
+  font-size: calc(2.8 * var(--pw));
   line-height: 1.45;
   word-break: keep-all;
 }
-.my-card h3 { margin: 0 0 .3em; font-family: var(--font-game); font-weight: 400; font-size: 4.4cqw; color: var(--game-orange-dark); }
+.my-card h3 { margin: 0 0 .3em; font-family: var(--font-game); font-weight: 400; font-size: calc(4.4 * var(--pw)); color: var(--game-orange-dark); }
 .my-card dl { margin: 0; display: grid; gap: .3em; }
-.my-card dl div { display: grid; grid-template-columns: 19% 1fr 9cqw; align-items: center; gap: 1cqw; }
+.my-card dl div { display: grid; grid-template-columns: 19% 1fr calc(9 * var(--pw)); align-items: center; gap: calc(1 * var(--pw)); }
 .my-card dt { font-weight: 800; }
 .my-card dd { margin: 0; }
-.card-pic { width: 9cqw; height: 7cqw; }
+.card-pic { width: calc(9 * var(--pw)); height: calc(7 * var(--pw)); }
 .card-pic img { width: 100%; height: 100%; object-fit: contain; }
 .amt { display: none; }
 .cook:has([name="salt"][value="0"]:checked) .salt-0,
@@ -933,7 +958,7 @@ body { background: var(--game-panel); }
 .cook:has([name="texture"][value="crunch"]:checked) img.texture-crunch { display: block; animation: pop-in .35s ease-out both; }
 .cook:has([name="salt"][value="2"]:checked) img.salt-2 { scale: 1.25; }
 .sign { position: absolute; right: 6%; bottom: 5%; margin: 0; font-family: var(--font-game); color: var(--game-ink); }
-.go-reset { font-size: 3.6cqw; }
+.go-reset { font-size: calc(3.6 * var(--pw)); }
 
 /* ---------- 엄마 대사 ---------- */
 .recipe .say { display: none; }
@@ -967,18 +992,18 @@ body { background: var(--game-panel); }
 
 /* 세로 화면: 판을 위에 크게, 쪽지는 판 아래에 */
 @media (orientation: portrait) {
-  .cook-hud { top: 1.4%; gap: .3em; font-size: clamp(10px, 2.9cqw, 15px); }
+  .cook-hud { top: 1.4%; gap: .3em; font-size: clamp(10px, calc(2.9 * var(--cw)), 15px); }
   .cook-hud li { padding: .3em .7em; }
   .cook-mom, .cook-mom-laugh { display: none; }
-  .play { top: 6.5%; width: min(94cqw, 54cqh); font-size: min(3.2cqw, 1.84cqh); }
+  .play { top: 6.5%; --pwid: min(calc(94 * var(--cw)), calc(54 * var(--ch))); }
   .cook-note {
     left: 4%;
     right: 4%;
-    top: calc(6.5cqh + min(94cqw, 54cqh) + 3.4cqw);
+    top: calc(calc(6.5 * var(--ch)) + min(calc(94 * var(--cw)), calc(54 * var(--ch))) + calc(3.4 * var(--cw)));
     width: auto;
-    padding: 2.6cqw 3.6cqw;
-    border-radius: 3cqw;
-    font-size: clamp(11px, 3.1cqw, 15px);
+    padding: calc(2.6 * var(--cw)) calc(3.6 * var(--cw));
+    border-radius: calc(3 * var(--cw));
+    font-size: clamp(11px, calc(3.1 * var(--cw)), 15px);
     line-height: 1.6;
     background: #fff9e5;
     transform: none;
@@ -991,28 +1016,29 @@ body { background: var(--game-panel); }
 /* ---------- landscape: one 16:9 board under the header ---------- */
 @media (orientation: landscape) {
   .game {
+    --gw: min(100vw, calc((100svh - var(--header-h)) * 16 / 9));
+    --gh: calc(var(--gw) * 9 / 16);
     width: min(100vw, calc((100svh - var(--header-h)) * 16 / 9));
     height: auto;
     min-height: 0;
     aspect-ratio: 16 / 9;
-    container-type: inline-size;
     margin: 0 auto;
   }
   .stage { left: 0; top: 0; width: 100%; height: 100%; aspect-ratio: auto; transform: none; }
-  .speaker { font-size: 1.25cqw; }
-  .line { min-height: 11.5cqh; }
-  .line p { font-size: 1.95cqw; }
-  .scene-action { font-size: 1.2cqw; }
-  .channel-number, .tv-note { font-size: .82cqw; }
-  .channel h2 { font-size: 2.1cqw; }
+  .speaker { font-size: calc(1.25 * var(--cw)); }
+  .line { min-height: calc(11.5 * var(--ch)); }
+  .line p { font-size: calc(1.95 * var(--cw)); }
+  .scene-action { font-size: calc(1.2 * var(--cw)); }
+  .channel-number, .tv-note { font-size: calc(.82 * var(--cw)); }
+  .channel h2 { font-size: calc(2.1 * var(--cw)); }
 }
 @media (orientation: landscape) and (max-aspect-ratio: 4/3) {
-  .line p { font-size: 2.3cqw; }
+  .line p { font-size: calc(2.3 * var(--cw)); }
 }
 
 /* ---------- portrait: phone layout over the tall pictures ---------- */
 @media (orientation: portrait) {
-  .stage { --ratio: calc(816 / 1456); width: max(100cqw, 100cqh * var(--ratio)); aspect-ratio: 816 / 1456; }
+  .stage { --ratio: calc(816 / 1456); width: max(var(--gw), calc(var(--gh) * var(--ratio))); aspect-ratio: 816 / 1456; }
 
   .dialogue { width: 92%; bottom: max(16px, env(safe-area-inset-bottom)); }
   .line { min-height: 86px; padding: 15px 15px 14px 17px; gap: 5px; }
@@ -1046,147 +1072,35 @@ body { background: var(--game-panel); }
 
 }
 
-/* ---------- scroll journey: garlic changes color and face as the page scrolls ---------- */
+/* ---------- 조림 여행: 다섯 단계를 카드로 보여 준다 ---------- */
 .journey { padding: 96px 0 72px; background: var(--game-panel); color: var(--game-ink); font-family: var(--font-title); }
-.journey__intro { max-width: 640px; margin: 0 auto 56px; text-align: center; }
+.journey__intro { max-width: 640px; margin: 0 auto 48px; text-align: center; }
 .journey__kicker { display: inline-block; padding: 4px 16px; border-radius: 999px; background: var(--color-white); box-shadow: 0 4px 0 var(--game-line); font-size: 14px; font-weight: 700; }
 .journey__title { margin: 18px 0 12px; font-family: var(--font-game); font-weight: 400; font-size: clamp(32px, 4.4vw, 52px); letter-spacing: 1px; }
 .journey__lead { font-size: 17px; line-height: 1.7; opacity: .85; }
+.journey__steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; margin: 0; padding: 0; list-style: none; }
+.journey__step { padding: 24px 18px 26px; border-radius: 24px; background: #fff3d6; box-shadow: 0 6px 0 var(--game-line); text-align: center; }
+.journey__step:nth-child(2) { background: #fdeac0; }
+.journey__step:nth-child(3) { background: #fde3b0; }
+.journey__step:nth-child(4) { background: #f6d39b; }
+.journey__step:nth-child(5) { background: #efc283; }
+.journey__thumb { display: block; width: 110px; height: 110px; margin: 0 auto 12px; object-fit: contain; }
+.journey__step:hover .journey__thumb { animation: hover-hop .6s ease-in-out infinite; }
+.journey__num { margin: 0; color: var(--game-orange-dark); font-weight: 800; letter-spacing: 1px; }
+.journey__step h3 { margin: 6px 0 10px; font-family: var(--font-game); font-weight: 400; font-size: clamp(20px, 1.7vw, 26px); line-height: 1.3; word-break: keep-all; }
+.journey__step p { margin: 0; font-size: 15px; line-height: 1.7; word-break: keep-all; }
 
-.journey__track {
-  view-timeline: --journey block;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
-  align-items: start;
+@media (max-width: 1100px) {
+  .journey__steps { grid-template-columns: repeat(3, 1fr); }
 }
-.journey__stage {
-  position: sticky;
-  top: calc(var(--header-h) + 24px);
-  height: calc(100svh - var(--header-h) - 48px);
-  min-height: 380px;
-  display: grid;
-  place-items: center;
-  border-radius: 36px;
-  background: #fff3d6;
-  box-shadow: 0 8px 0 var(--game-line);
-  overflow: hidden;
-}
-.journey__glow {
-  position: absolute;
-  inset: 12%;
-  border-radius: 50%;
-  background: #fffdf4;
-  filter: blur(36px);
-}
-.journey__garlic { position: relative; width: min(64%, 360px); aspect-ratio: 1; }
-.journey__face { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; }
-.journey__face.face-0 { opacity: 1; }
-.journey__shadow { position: absolute; bottom: 15%; width: 34%; height: 4%; border-radius: 50%; background: #6b4a2e33; }
-.journey__meter { position: absolute; left: 28px; top: 15%; bottom: 15%; width: 10px; border-radius: 999px; background: var(--game-line); overflow: hidden; }
-.journey__meter-fill { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(#f6e3a8, var(--game-orange), #8a4a1c); transform: scaleY(0); transform-origin: top; }
-
-.journey__steps { margin: 0; padding: 0; list-style: none; }
-.journey__step {
-  min-height: 62svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 0 8px;
-}
-.journey__step h3 { margin: 6px 0 12px; font-family: var(--font-game); font-weight: 400; font-size: clamp(24px, 2.6vw, 34px); }
-.journey__step p { margin: 0; font-size: 17px; line-height: 1.75; }
-.journey__num { color: var(--game-orange-dark); font-weight: 800; letter-spacing: 1px; }
-.journey__thumb { display: none; width: 96px; height: 96px; object-fit: contain; margin-bottom: 10px; }
-
-@supports (animation-timeline: view()) {
-  .journey__face, .journey__glow, .journey__garlic, .journey__meter-fill, .journey__stage {
-    animation-timing-function: linear;
-    animation-fill-mode: both;
-    animation-timeline: --journey;
-    animation-range: contain 0% contain 100%;
-  }
-  .face-0 { animation-name: face-0; }
-  .face-1 { animation-name: face-1; }
-  .face-2 { animation-name: face-2; }
-  .face-3 { animation-name: face-3; }
-  .face-4 { animation-name: face-4; }
-  .journey__glow { animation-name: journey-glow; }
-  .journey__stage { animation-name: journey-stage; }
-  .journey__garlic { animation-name: journey-bob; }
-  .journey__meter-fill { animation-name: journey-meter; }
-
-  .journey__step {
-    animation: step-in linear both;
-    animation-timeline: view();
-    animation-range: entry 10% cover 45%;
-  }
-}
-
-@keyframes face-0 { 0%, 10% { opacity: 1; } 18%, 100% { opacity: 0; } }
-@keyframes face-1 { 0%, 10% { opacity: 0; } 18%, 32% { opacity: 1; } 40%, 100% { opacity: 0; } }
-@keyframes face-2 { 0%, 32% { opacity: 0; } 40%, 57% { opacity: 1; } 65%, 100% { opacity: 0; } }
-@keyframes face-3 { 0%, 57% { opacity: 0; } 65%, 82% { opacity: 1; } 90%, 100% { opacity: 0; } }
-@keyframes face-4 { 0%, 82% { opacity: 0; } 90%, 100% { opacity: 1; } }
-@keyframes journey-glow {
-  0% { background: #fffdf4; transform: scale(.8); }
-  50% { background: #ffe6a6; transform: scale(1); }
-  100% { background: #f2a85a; transform: scale(1.12); }
-}
-@keyframes journey-stage {
-  0% { background: #fff3d6; }
-  50% { background: #fde3b0; }
-  100% { background: #e9b77e; }
-}
-@keyframes journey-bob {
-  0% { transform: translateY(0) rotate(-4deg) scale(.92); }
-  25% { transform: translateY(-6%) rotate(4deg) scale(.96); }
-  50% { transform: translateY(0) rotate(-3deg) scale(1); }
-  75% { transform: translateY(-5%) rotate(3deg) scale(1.03); }
-  100% { transform: translateY(0) rotate(0) scale(1.06); }
-}
-@keyframes journey-meter { to { transform: scaleY(1); } }
-@keyframes step-in {
-  from { opacity: 0; transform: translateY(60px); }
-  to { opacity: 1; transform: none; }
-}
-
-/* 스크롤 연출을 지원하지 않는 브라우저와 휴대폰은 단계마다 작은 그림을 함께 보여 준다 */
-@supports not (animation-timeline: view()) {
-  .journey__track { grid-template-columns: 1fr; }
-  .journey__stage { display: none; }
-  .journey__step { min-height: 0; padding: 24px 0; }
-  .journey__thumb { display: block; }
-}
-
 @media (max-width: 768px) {
   .journey { padding: 64px 0 48px; }
   .journey__intro { margin-bottom: 24px; }
-  .journey__lead, .journey__step p { font-size: 15px; }
-  .journey__track { grid-template-columns: 1fr; gap: 0; }
-  .journey__stage {
-    top: calc(var(--header-h) + 8px);
-    height: 36svh;
-    min-height: 220px;
-    z-index: 2;
-    border-radius: 24px;
-    /* 헤더와 그림 사이 틈으로 지나가는 글이 비치지 않게 가린다 */
-    box-shadow: 0 8px 0 var(--game-line), 0 -24px 0 var(--game-panel);
-  }
-  .journey__garlic { width: min(56%, 220px); }
-  .journey__meter { left: 16px; width: 8px; }
-  .journey__step {
-    min-height: 52svh;
-    justify-content: flex-end;
-    padding: 0 0 24px;
-  }
-  .journey__step > :not(img) { position: relative; }
-  .journey__step h3, .journey__step p { background: var(--game-panel); }
+  .journey__lead { font-size: 15px; }
+  .journey__steps { grid-template-columns: 1fr; gap: 16px; }
 }
 @media (max-width: 520px) {
-  /* 작은 휴대폰은 헤더가 두 줄이라 그만큼 아래에 붙는다 */
-  .journey__stage { top: 104px; }
-  .game { height: calc(100svh - 88px); }
+  .game { height: calc(100svh - 88px); --gh: max(520px, calc(100svh - 88px)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
