@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#533427">
+  <meta name="description" content="엄마의 마늘조림 이야기를 만나고, 내 입맛에 맞는 레시피를 찾아보세요.">
+  <title>알알이 레시피 | 엄마의 마늘조림</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-recipe">
+<div class="site">
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html"><img class="logo__mark" src="images/icon-garlic.webp" alt=""><span class="logo__text">알알이</span></a>
+      <nav class="gnb" aria-label="방 이동">
+        <ul class="gnb__list">
+          <li><a class="gnb__link nav-kitchen" href="index.html">주방</a></li>
+          <li><a class="gnb__link nav-living" href="living.html">거실</a></li>
+          <li><a class="gnb__link nav-recipe is-active" href="recipe.html" aria-current="page">레시피</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+  <div class="board">
+  <div class="game">
+      <section class="room recipe" aria-labelledby="recipe-page-title">
+        <h1 class="visually-hidden" id="recipe-page-title">알알이 레시피, 엄마랑 마늘조림 요리하기</h1>
+        <div class="stage">
+          <picture>
+            <source media="(orientation: portrait)" srcset="images/bg-recipe-mobile.webp">
+            <img class="stage-bg" src="images/bg-recipe.webp" alt="">
+          </picture>
+        </div>
+        <form class="cook" aria-label="마늘조림 요리 게임">
+          <!-- 장면 -->
+          <input class="state-radio" id="sc-title" name="scene" type="radio" checked aria-label="시작 화면">
+          <input class="state-radio" id="sc-shop" name="scene" type="radio" aria-label="장보기">
+          <input class="state-radio" id="sc-prep" name="scene" type="radio" aria-label="손질하기">
+          <input class="state-radio" id="sc-sauce" name="scene" type="radio" aria-label="양념 끓이기">
+          <input class="state-radio" id="sc-simmer" name="scene" type="radio" aria-label="졸이기">
+          <input class="state-radio" id="sc-done" name="scene" type="radio" aria-label="완성">
+          <input class="state-radio" id="sc-taste" name="scene" type="radio" aria-label="내 입맛">
+          <!-- 장보기 -->
+          <input class="state-radio buy" id="buy-garlic" type="checkbox" aria-label="깐마늘 챙기기">
+          <input class="state-radio buy" id="buy-soy" type="checkbox" aria-label="진간장 챙기기">
+          <input class="state-radio buy" id="buy-maesil" type="checkbox" aria-label="매실청 챙기기">
+          <input class="state-radio buy" id="buy-water" type="checkbox" aria-label="물 챙기기">
+          <input class="state-radio buy" id="buy-broth" type="checkbox" aria-label="야채육수 챙기기">
+          <input class="state-radio buy" id="buy-pepper" type="checkbox" aria-label="후추 챙기기">
+          <input class="state-radio" id="buy-chili" type="checkbox" aria-label="청양고추 챙기기">
+          <!-- 손질 -->
+          <input class="state-radio prep" id="cut-1" type="checkbox" aria-label="마늘 1 꼭지 자르기">
+          <input class="state-radio prep" id="cut-2" type="checkbox" aria-label="큰 마늘 2 꼭지 자르기">
+          <input class="state-radio prep" id="cut-3" type="checkbox" aria-label="마늘 3 꼭지 자르기">
+          <input class="state-radio prep" id="cut-4" type="checkbox" aria-label="마늘 4 꼭지 자르기">
+          <input class="state-radio prep" id="cut-5" type="checkbox" aria-label="큰 마늘 5 꼭지 자르기">
+          <input class="state-radio prep" id="cut-6" type="checkbox" aria-label="마늘 6 꼭지 자르기">
+          <input class="state-radio prep" id="half-2" type="checkbox" aria-label="큰 마늘 2 반으로 가르기">
+          <input class="state-radio prep" id="half-5" type="checkbox" aria-label="큰 마늘 5 반으로 가르기">
+          <input class="state-radio" id="slice-chili" type="checkbox" aria-label="청양고추 송송 썰기">
+          <!-- 양념 -->
+          <input class="state-radio sauce" id="add-soy" type="checkbox" aria-label="진간장 넣기">
+          <input class="state-radio sauce" id="add-maesil" type="checkbox" aria-label="매실청 넣기">
+          <input class="state-radio sauce" id="add-water" type="checkbox" aria-label="물 넣기">
+          <input class="state-radio sauce" id="add-broth" type="checkbox" aria-label="야채육수 넣기">
+          <input class="state-radio sauce" id="add-pepper" type="checkbox" aria-label="후추 넣기">
+          <input class="state-radio" id="heat-off" name="heat" type="radio" checked aria-label="불 끄기">
+          <input class="state-radio" id="heat-high" name="heat" type="radio" aria-label="센불">
+          <input class="state-radio" id="heat-low" name="heat" type="radio" aria-label="약불">
+          <input class="state-radio" id="drop-garlic" type="checkbox" aria-label="마늘 퐁당 넣기">
+          <!-- 졸이기 -->
+          <input class="state-radio" id="baste-0" name="baste" type="radio" checked aria-label="아직 안 끼얹음">
+          <input class="state-radio" id="baste-1" name="baste" type="radio" aria-label="양념 한 번 끼얹기">
+          <input class="state-radio" id="baste-2" name="baste" type="radio" aria-label="양념 두 번 끼얹기">
+          <input class="state-radio" id="baste-3" name="baste" type="radio" aria-label="양념 세 번 끼얹기">
+          <input class="state-radio" id="add-chili" type="checkbox" aria-label="청양고추 넣기">
+          <!-- 완성 -->
+          <input class="state-radio" id="plate" type="checkbox" aria-label="그릇에 담기">
+
+          <!-- 진행 표시 -->
+          <ol class="cook-hud" aria-label="요리 순서">
+            <li class="hud-shop">장보기</li>
+            <li class="hud-prep">손질</li>
+            <li class="hud-sauce">양념</li>
+            <li class="hud-simmer">졸이기</li>
+            <li class="hud-done">완성</li>
+            <li class="hud-taste">입맛</li>
+          </ol>
+
+          <img class="cook-mom" src="images/mom-recipe.webp" alt="">
+          <img class="cook-mom-laugh" src="images/mom-kitchen-laugh.webp" alt="">
+
+          <!-- 엄마 레시피 쪽지 -->
+          <aside class="cook-note" aria-label="엄마 레시피">
+            <p class="note-kicker">엄마 레시피</p>
+            <div class="note note-title"><h3>달큰한 마늘조림</h3><p>양념이 한 번 끓어오르면 마늘 넣고 조리기만 하면 돼. 어렵지 않으니까 순서대로 따라 해 봐.</p></div>
+            <div class="note note-shop"><h3>하나, 장 봐 올 것</h3><p>준비한 재료는 눌러서 지워 가며 챙기기!</p></div>
+            <div class="note note-prep"><h3>첫 번째 정거장, 손질하기</h3><p>마늘 꼭지를 칼로 똑 잘라 내고, 너무 큰 알은 반으로 갈라 줘. 맵게 먹을 거면 청양고추도 송송 썰어 두고.</p></div>
+            <div class="note note-sauce"><h3>두 번째 정거장, 양념 끓이기</h3><p>냄비에 진간장, 매실청, 물, 야채육수 조금, 후추를 넣고 끓여. 한 번 부르르 끓어오르면 그때 마늘을 퐁당 넣으면 돼.</p></div>
+            <div class="note note-simmer"><h3>세 번째 정거장, 졸이기</h3><p>마늘을 넣었으면 약불로 줄이고 자작하게 조려. 숟가락으로 양념을 끼얹어 주면 색이 골고루 배어. 매운 게 좋으면 이때 청양고추를 넣어.</p></div>
+            <div class="note note-done"><h3>마지막 정거장, 완성!</h3><p>마늘이 갈색으로 반질반질해지고 양념이 자작하게 남으면 끝이야.</p></div>
+            <div class="note note-taste"><h3>셋, 네 입맛대로 바꿔 봐</h3><p>취향을 고르면 엄마가 양념 비율을 다시 적어 줄게.</p></div>
+          </aside>
+
+          <div class="play">
+            <!-- 시작 -->
+            <div class="scene scene-title">
+              <p class="title-kicker">엄마랑 요리하기</p>
+              <h2 class="title-name" id="recipe-title">달큰한 마늘조림</h2>
+              <img class="title-garlic" src="images/garlic-jump.webp" alt="">
+              <label class="go go-start" for="sc-shop">요리 시작!</label>
+            </div>
+
+            <!-- 장보기: 누르면 재료 그림이 체크 그림으로 바뀐다 -->
+            <div class="scene scene-shop">
+              <div class="shop-paper">
+                <h3>장 봐 올 것</h3>
+                <ul class="shop-list">
+                  <li><label for="buy-garlic"><img class="item" src="images/clove-raw.webp" alt=""><img class="tick" src="images/cook-check.webp" alt=""><span>깐마늘 300g, 두 컵 정도</span></label></li>
+                  <li><label for="buy-soy"><img class="item" src="images/cook-soy.webp" alt=""><img class="tick" src="images/cook-check.webp" alt=""><span>진간장 4큰술</span></label></li>
+                  <li><label for="buy-maesil"><img class="item" src="images/cook-maesil.webp" alt=""><img class="tick" src="images/cook-check.webp" alt=""><span>매실청 3큰술</span></label></li>
+                  <li><label for="buy-water"><img class="item" src="images/cook-water.webp" alt=""><img class="tick" src="images/cook-check.webp" alt=""><span>물 반 컵</span></label></li>
+                  <li><label for="buy-broth"><img class="item" src="images/cook-broth.webp" alt=""><img class="tick" src="images/cook-check.webp" alt=""><span>야채육수 조금</span></label></li>
+                  <li><label for="buy-pepper"><img class="item" src="images/cook-pepper.webp" alt=""><img class="tick" src="images/cook-check.webp" alt=""><span>후추 톡톡</span></label></li>
+                  <li class="shop-optional"><label for="buy-chili"><img class="item" src="images/cook-chili.webp" alt=""><img class="tick" src="images/cook-check.webp" alt=""><span>맵게 먹을 거면 청양고추</span></label></li>
+                </ul>
+                <p class="shop-count"><span class="count-buy"></span> / 6 챙김</p>
+              </div>
+              <label class="go go-next go-shop" for="sc-prep">손질하러 가기</label>
+            </div>
+
+            <!-- 손질: 올리면 칼이 움직이고, 누르면 꼭지 잘린 마늘, 다시 누르면 반 갈린 마늘 그림으로 바뀐다 -->
+            <div class="scene scene-prep">
+              <img class="cut-board" src="images/cook-board.webp" alt="">
+              <div class="clove clove-1"><label class="hit hit-cut" for="cut-1"></label><img class="c-raw" src="images/clove-raw.webp" alt=""><img class="c-tip" src="images/clove-raw.webp" alt=""><img class="c-trim" src="images/clove-trim.webp" alt=""><img class="knife" src="images/cook-knife.webp" alt=""></div>
+              <div class="clove clove-2 big"><label class="hit hit-cut" for="cut-2"></label><label class="hit hit-half" for="half-2"></label><img class="c-raw" src="images/clove-raw.webp" alt=""><img class="c-tip" src="images/clove-raw.webp" alt=""><img class="c-trim" src="images/clove-trim.webp" alt=""><img class="c-half" src="images/clove-half.webp" alt=""><img class="knife" src="images/cook-knife.webp" alt=""><span class="big-tag">큰 알</span></div>
+              <div class="clove clove-3"><label class="hit hit-cut" for="cut-3"></label><img class="c-raw" src="images/clove-raw.webp" alt=""><img class="c-tip" src="images/clove-raw.webp" alt=""><img class="c-trim" src="images/clove-trim.webp" alt=""><img class="knife" src="images/cook-knife.webp" alt=""></div>
+              <div class="clove clove-4"><label class="hit hit-cut" for="cut-4"></label><img class="c-raw" src="images/clove-raw.webp" alt=""><img class="c-tip" src="images/clove-raw.webp" alt=""><img class="c-trim" src="images/clove-trim.webp" alt=""><img class="knife" src="images/cook-knife.webp" alt=""></div>
+              <div class="clove clove-5 big"><label class="hit hit-cut" for="cut-5"></label><label class="hit hit-half" for="half-5"></label><img class="c-raw" src="images/clove-raw.webp" alt=""><img class="c-tip" src="images/clove-raw.webp" alt=""><img class="c-trim" src="images/clove-trim.webp" alt=""><img class="c-half" src="images/clove-half.webp" alt=""><img class="knife" src="images/cook-knife.webp" alt=""><span class="big-tag">큰 알</span></div>
+              <div class="clove clove-6"><label class="hit hit-cut" for="cut-6"></label><img class="c-raw" src="images/clove-raw.webp" alt=""><img class="c-tip" src="images/clove-raw.webp" alt=""><img class="c-trim" src="images/clove-trim.webp" alt=""><img class="knife" src="images/cook-knife.webp" alt=""></div>
+              <!-- 청양고추: 올리면 칼이 움직이고, 누르면 송송 썬 고추 그림으로 바뀐다 -->
+              <div class="chili"><label class="hit hit-chili" for="slice-chili"></label><img class="chili-whole" src="images/cook-chili.webp" alt=""><img class="chili-rings" src="images/chili-rings.webp" alt=""><img class="knife" src="images/cook-knife.webp" alt=""><span class="chili-hint">눌러서 송송</span></div>
+              <p class="prep-count">손질 <span class="count-prep"></span> / 8</p>
+              <label class="go go-next go-prep" for="sc-sauce">양념 끓이러 가기</label>
+            </div>
+
+            <!-- 냄비: 양념, 졸이기 장면이 함께 쓴다. 상태마다 냄비 그림이 바뀐다 -->
+            <div class="stove">
+              <div class="pot">
+                <img class="flame flame-low" src="images/flame-low.webp" alt="">
+                <img class="flame flame-high" src="images/flame-high.webp" alt="">
+                <img class="pot-img pot-empty" src="images/cook-pot.webp" alt="">
+                <img class="pot-img pot-sauce pour-soy" src="images/pot-sauce.webp" alt="">
+                <img class="pot-img pot-sauce pour-maesil" src="images/pot-sauce.webp" alt="">
+                <img class="pot-img pot-sauce pour-water" src="images/pot-sauce.webp" alt="">
+                <img class="pot-img pot-sauce pour-broth" src="images/pot-sauce.webp" alt="">
+                <img class="pot-img pot-sauce pour-pepper" src="images/pot-sauce.webp" alt="">
+                <img class="pot-img pot-boil" src="images/pot-boil.webp" alt="">
+                <img class="pot-img pot-garlic" src="images/pot-garlic.webp" alt="">
+                <img class="pot-img pot-glazed" src="images/pot-glazed.webp" alt="">
+                <img class="pot-chili" src="images/chili-rings.webp" alt="">
+                <img class="drop d1" src="images/clove-trim.webp" alt="">
+                <img class="drop d2" src="images/clove-half.webp" alt="">
+                <img class="drop d3" src="images/clove-trim.webp" alt="">
+                <img class="steam-puff" src="images/steam.webp" alt="">
+                <span class="burst">부르르!</span>
+                <label class="go go-drop" for="drop-garlic">마늘 퐁당!</label>
+                <img class="spoon s1" src="images/spoon.webp" alt="">
+                <img class="spoon s2" src="images/spoon.webp" alt="">
+                <img class="spoon s3" src="images/spoon.webp" alt="">
+              </div>
+              <div class="knob" role="group" aria-label="불 조절">
+                <span class="knob-label">불 조절</span>
+                <label class="knob-btn k-off" for="heat-off">끄기</label>
+                <label class="knob-btn k-high" for="heat-high">센불</label>
+                <label class="knob-btn k-low" for="heat-low">약불</label>
+              </div>
+            </div>
+
+            <!-- 양념 끓이기 -->
+            <div class="scene scene-sauce">
+              <div class="shelf">
+                <label class="ing ing-soy" for="add-soy"><img src="images/cook-soy.webp" alt=""><span>진간장</span></label>
+                <label class="ing ing-maesil" for="add-maesil"><img src="images/cook-maesil.webp" alt=""><span>매실청</span></label>
+                <label class="ing ing-water" for="add-water"><img src="images/cook-water.webp" alt=""><span>물</span></label>
+                <label class="ing ing-broth" for="add-broth"><img src="images/cook-broth.webp" alt=""><span>야채육수</span></label>
+                <label class="ing ing-pepper" for="add-pepper"><img src="images/cook-pepper.webp" alt=""><span>후추</span></label>
+              </div>
+              <label class="go go-next go-sauce" for="sc-simmer">졸이러 가기</label>
+            </div>
+
+            <!-- 졸이기 -->
+            <div class="scene scene-simmer">
+              <div class="simmer-tools">
+                <label class="tool baste-btn b1" for="baste-1"><img src="images/spoon.webp" alt=""><span>양념 끼얹기</span></label>
+                <label class="tool baste-btn b2" for="baste-2"><img src="images/spoon.webp" alt=""><span>한 번 더</span></label>
+                <label class="tool baste-btn b3" for="baste-3"><img src="images/spoon.webp" alt=""><span>마지막 한 번</span></label>
+                <span class="tool baste-done"><img src="images/spark.webp" alt=""><span>반질반질!</span></span>
+                <label class="tool chili-btn" for="add-chili"><img src="images/chili-rings.webp" alt=""><span>청양고추 넣기</span></label>
+              </div>
+              <!-- 끼얹을 때마다 생마늘 그림이 조린 마늘 그림으로 하나씩 바뀐다 -->
+              <div class="baste-meter" aria-hidden="true">
+                <span class="m1"><img class="m-raw" src="images/clove-raw.webp" alt=""><img class="m-glazed" src="images/clove-glazed.webp" alt=""></span>
+                <span class="m2"><img class="m-raw" src="images/clove-raw.webp" alt=""><img class="m-glazed" src="images/clove-glazed.webp" alt=""></span>
+                <span class="m3"><img class="m-raw" src="images/clove-raw.webp" alt=""><img class="m-glazed" src="images/clove-glazed.webp" alt=""></span>
+              </div>
+              <label class="go go-next go-simmer" for="sc-done">불 끄고 완성!</label>
+            </div>
+
+            <!-- 완성: 누르면 빈 그릇이 마늘조림 담긴 그릇 그림으로 바뀐다 -->
+            <div class="scene scene-done">
+              <div class="dish">
+                <img class="bowl bowl-empty" src="images/cook-bowl.webp" alt="">
+                <img class="bowl bowl-full" src="images/bowl-full.webp" alt="">
+                <img class="dish-spark k1" src="images/spark.webp" alt="">
+                <img class="dish-spark k2" src="images/spark.webp" alt="">
+                <img class="dish-spark k3" src="images/spark.webp" alt="">
+                <label class="go go-plate" for="plate">그릇에 담기</label>
+              </div>
+              <p class="stamp"><span>참 잘했어요</span><b>★★★</b></p>
+              <label class="go go-next go-done" for="sc-taste">내 입맛으로 바꾸기</label>
+            </div>
+
+            <!-- 입맛: 고르면 카드 옆 그림이 바뀐다 -->
+            <div class="scene scene-taste">
+              <div class="taste-picks">
+                <fieldset class="pick"><legend>매운맛</legend>
+                  <label><input type="radio" name="spicy" value="mild" checked><span>순하게</span></label>
+                  <label><input type="radio" name="spicy" value="hot"><span>맵게</span></label>
+                </fieldset>
+                <fieldset class="pick"><legend>짠맛</legend>
+                  <label><input type="radio" name="salt" value="0"><span>싱겁게</span></label>
+                  <label><input type="radio" name="salt" value="1" checked><span>엄마 입맛</span></label>
+                  <label><input type="radio" name="salt" value="2"><span>짭짤하게</span></label>
+                </fieldset>
+                <fieldset class="pick"><legend>식감</legend>
+                  <label><input type="radio" name="texture" value="soft" checked><span>부드럽게</span></label>
+                  <label><input type="radio" name="texture" value="crunch"><span>아삭하게</span></label>
+                </fieldset>
+              </div>
+              <div class="my-card">
+                <h3>너만을 위한 마늘조림</h3>
+                <dl>
+                  <div><dt>양념</dt><dd><span class="amt salt-0">진간장 3큰술</span><span class="amt salt-1">진간장 4큰술</span><span class="amt salt-2">진간장 5큰술</span>, 매실청 3큰술, 물 반 컵<span class="card-pic"><img class="amt salt-0" src="images/cook-water.webp" alt=""><img class="amt salt-1" src="images/cook-soy.webp" alt=""><img class="amt salt-2" src="images/cook-soy.webp" alt=""></span></dd></div>
+                  <div><dt>매운맛</dt><dd><span class="amt spicy-mild">청양고추 없이 후추만 톡톡</span><span class="amt spicy-hot">청양고추 송송 썰어 넣기</span><span class="card-pic"><img class="amt spicy-mild" src="images/cook-pepper.webp" alt=""><img class="amt spicy-hot" src="images/chili-rings.webp" alt=""></span></dd></div>
+                  <div><dt>만드는 법</dt><dd><span class="amt texture-soft">양념이 끓어오르면 마늘 넣고 약불에서 조리기</span><span class="amt texture-crunch">간장물만 끓여 한김 식힌 뒤 마늘에 붓고, 냉장고에서 며칠 숙성</span><span class="card-pic"><img class="amt texture-soft" src="images/clove-glazed.webp" alt=""><img class="amt texture-crunch" src="images/cook-maesil.webp" alt=""></span></dd></div>
+                </dl>
+                <p class="sign">맛있게 먹어, 엄마가</p>
+              </div>
+              <button class="go go-reset" type="reset">처음부터 다시 요리하기</button>
+            </div>
+          </div>
+
+          <aside class="dialogue" aria-label="엄마의 대화"><span class="speaker">엄마</span>
+            <div class="line">
+              <p class="say say-title">달큰한 마늘조림 만들어 볼까? 양념이 한 번 끓어오르면 마늘 넣고 조리기만 하면 돼.</p>
+              <p class="say say-shop">장 봐 올 것부터 챙기자. 준비한 재료는 눌러서 지워 가며 챙겨!</p>
+              <p class="say say-shop-ok">다 챙겼네! 맵게 먹을 거면 청양고추도 챙기고, 손질하러 가자.</p>
+              <p class="say say-prep">마늘에 칼을 올리고 눌러 봐. 꼭지를 똑 잘라 내는 거야.</p>
+              <p class="say say-prep-half">큰 알은 한 번 더 눌러서 반으로 갈라 줘.</p>
+              <p class="say say-prep-ok">손질 끝! 청양고추가 있으면 꾹 눌러 송송 썰어 두고.</p>
+              <p class="say say-sauce">냄비에 진간장, 매실청, 물, 야채육수 조금, 후추를 넣어.</p>
+              <p class="say say-sauce-fire">양념 다 넣었다! 이제 센불로 켜 봐.</p>
+              <p class="say say-sauce-boil">부르르 끓어오르면 그때 마늘을 퐁당 넣으면 돼.</p>
+              <p class="say say-sauce-ok">퐁당! 잘 넣었어. 이제 졸이러 가자.</p>
+              <p class="say say-simmer-hot">불이 너무 세! 약불로 줄여 줘.</p>
+              <p class="say say-simmer-off">불이 꺼졌네. 약불로 켜 줘.</p>
+              <p class="say say-simmer">숟가락으로 양념을 끼얹어 줘. 그래야 색이 골고루 배어.</p>
+              <p class="say say-simmer-ok">반질반질해졌다! 매운 게 좋으면 청양고추도 넣어.</p>
+              <p class="say say-done">자작하게 잘 졸였네. 그릇에 담아 볼까?</p>
+              <p class="say say-done-ok">남은 국물에 밥 비벼 먹으면 꿀맛이란다.</p>
+              <p class="say say-taste">취향을 고르면 엄마가 양념 비율을 다시 적어 줄게.</p>
+            </div>
+          </aside>
+        </form>
+      </section>
+  </div>
+  </div>
+
+
+    <section class="journey" aria-labelledby="journey-title">
+      <div class="container">
+        <div class="journey__intro">
+          <p class="journey__kicker">천천히 스크롤해 보세요</p>
+          <h2 class="journey__title" id="journey-title">알알이의 조림 여행</h2>
+          <p class="journey__lead">하얗고 알싸한 생마늘이 간장 양념 속에서 달고 부드러운 마늘조림이 되기까지, 알알이의 색과 표정이 함께 바뀌어요.</p>
+        </div>
+        <div class="journey__track">
+          <div class="journey__stage" aria-hidden="true">
+            <div class="journey__glow"></div>
+            <div class="journey__garlic">
+              <img class="journey__face face-0" src="images/garlic-stage-0.webp" alt="">
+              <img class="journey__face face-1" src="images/garlic-stage-1.webp" alt="">
+              <img class="journey__face face-2" src="images/garlic-stage-2.webp" alt="">
+              <img class="journey__face face-3" src="images/garlic-stage-3.webp" alt="">
+              <img class="journey__face face-4" src="images/garlic-stage-4.webp" alt="">
+            </div>
+            <span class="journey__shadow"></span>
+            <div class="journey__meter"><span class="journey__meter-fill"></span></div>
+          </div>
+          <ol class="journey__steps">
+            <li class="journey__step">
+              <img class="journey__thumb" src="images/garlic-stage-0.webp" alt="">
+              <p class="journey__num">01 생마늘</p>
+              <h3>아직은 알싸하고 긴장돼요</h3>
+              <p>껍질에 싸인 하얀 마늘이에요. 매운맛이 강해서 바로 먹기엔 조금 부담스러워요.</p>
+            </li>
+            <li class="journey__step">
+              <img class="journey__thumb" src="images/garlic-stage-1.webp" alt="">
+              <p class="journey__num">02 손질</p>
+              <h3>꼭지를 똑, 큰 알은 반으로</h3>
+              <p>마늘 꼭지를 칼로 똑 잘라 내고, 너무 큰 알은 반으로 갈라요. 맵게 먹을 거면 청양고추도 송송.</p>
+            </li>
+            <li class="journey__step">
+              <img class="journey__thumb" src="images/garlic-stage-2.webp" alt="">
+              <p class="journey__num">03 양념 끓이기</p>
+              <h3>부르르 끓으면 퐁당</h3>
+              <p>진간장, 매실청, 물, 야채육수, 후추를 끓이다가 한 번 부르르 끓어오르면 마늘을 퐁당 넣어요.</p>
+            </li>
+            <li class="journey__step">
+              <img class="journey__thumb" src="images/garlic-stage-3.webp" alt="">
+              <p class="journey__num">04 졸이기</p>
+              <h3>간장빛이 스며들어요</h3>
+              <p>약불로 줄이고 숟가락으로 양념을 끼얹으면 색이 골고루 배어 호박색으로 물들어요.</p>
+            </li>
+            <li class="journey__step">
+              <img class="journey__thumb" src="images/garlic-stage-4.webp" alt="">
+              <p class="journey__num">05 완성</p>
+              <h3>윤기 나는 마늘조림 완성</h3>
+              <p>갈색으로 반질반질해지고 양념이 자작하게 남으면 끝. 남은 국물에 밥 비벼 먹으면 꿀맛이에요.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="site-footer__logo">알알이</p>
+      <p class="site-footer__copy">엄마의 마늘조림 레시피 매거진 © 2026</p>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#533427">
+  <meta name="description" content="엄마의 마늘조림 이야기를 만나고, 내 입맛에 맞는 레시피를 찾아보세요.">
+  <title>알알이 주방 | 엄마의 마늘조림</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-kitchen">
+<div class="site">
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html"><img class="logo__mark" src="images/icon-garlic.webp" alt=""><span class="logo__text">알알이</span></a>
+      <nav class="gnb" aria-label="방 이동">
+        <ul class="gnb__list">
+          <li><a class="gnb__link nav-kitchen is-active" href="index.html" aria-current="page">주방</a></li>
+          <li><a class="gnb__link nav-living" href="living.html">거실</a></li>
+          <li><a class="gnb__link nav-recipe" href="recipe.html">레시피</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+  <div class="board">
+  <div class="game">
+      <section class="room kitchen" aria-labelledby="kitchen-title">
+        <h1 class="visually-hidden" id="kitchen-title">알알이 주방</h1>
+        <input class="state-radio" id="talk-0" name="talk" type="radio" aria-label="엄마 대화 1" checked>
+        <input class="state-radio" id="talk-1" name="talk" type="radio" aria-label="엄마 대화 2">
+        <input class="state-radio" id="talk-2" name="talk" type="radio" aria-label="엄마 대화 3">
+        <input class="state-radio" id="talk-3" name="talk" type="radio" aria-label="엄마 대화 4">
+        <div class="stage">
+          <picture>
+            <source media="(orientation: portrait)" srcset="images/bg-kitchen-mobile.webp">
+            <img class="stage-bg" src="images/bg-kitchen.webp" alt="">
+          </picture>
+          <img class="sprite k-steam" src="images/steam.webp" alt="">
+          <img class="sprite k-lid" src="images/pot-lid.webp" alt="">
+          <img class="sprite k-mom" src="images/mom-kitchen.webp" alt="">
+          <img class="sprite k-laugh" src="images/mom-kitchen-laugh.webp" alt="">
+          <span class="sprite k-shadow" aria-hidden="true"></span>
+          <img class="sprite k-garlic" src="images/garlic-idle.webp" alt="">
+          <label class="mom-hit when-talk-0" for="talk-1"><span class="scene-action"><img class="icon" src="images/icon-cursor.webp" alt="">말 걸기</span></label>
+          <label class="mom-hit when-talk-1" for="talk-2"><span class="scene-action"><img class="icon" src="images/icon-cursor.webp" alt="">말 걸기</span></label>
+          <label class="mom-hit when-talk-2" for="talk-3"><span class="scene-action"><img class="icon" src="images/icon-cursor.webp" alt="">말 걸기</span></label>
+          <label class="mom-hit when-talk-3" for="talk-1"><span class="scene-action"><img class="icon" src="images/icon-cursor.webp" alt="">말 걸기</span></label>
+        </div>
+        <aside class="dialogue" aria-label="엄마의 대화"><span class="speaker">엄마</span>
+          <div class="line when-talk-0"><p>마늘조림 하고 있었어. 부엌에 잘 왔어!</p><label class="next" for="talk-1" title="다음 대사"><span class="arrow" aria-hidden="true"></span><span class="visually-hidden">다음</span></label></div>
+          <div class="line when-talk-1"><p>어서 와! 갓 조린 마늘 한 알 맛볼래?</p><label class="next" for="talk-2" title="다음 대사"><span class="arrow" aria-hidden="true"></span><span class="visually-hidden">다음</span></label></div>
+          <div class="line when-talk-2"><p>알싸한 마늘도 간장에 천천히 조리면 달고 부드러워진단다.</p><label class="next" for="talk-3" title="다음 대사"><span class="arrow" aria-hidden="true"></span><span class="visually-hidden">다음</span></label></div>
+          <div class="line when-talk-3"><p>맛이 궁금하지? 거실에서 마늘조림 이야기를 먼저 만나 봐.</p><label class="next" for="talk-1" title="다음 대사"><span class="arrow" aria-hidden="true"></span><span class="visually-hidden">다음</span></label></div>
+        </aside>
+      </section>
+
+  </div>
+  </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="site-footer__logo">알알이</p>
+      <p class="site-footer__copy">엄마의 마늘조림 레시피 매거진 © 2026</p>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

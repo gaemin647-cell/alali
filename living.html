@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#533427">
+  <meta name="description" content="엄마의 마늘조림 이야기를 만나고, 내 입맛에 맞는 레시피를 찾아보세요.">
+  <title>알알이 거실 | 엄마의 마늘조림</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-living">
+<div class="site">
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html"><img class="logo__mark" src="images/icon-garlic.webp" alt=""><span class="logo__text">알알이</span></a>
+      <nav class="gnb" aria-label="방 이동">
+        <ul class="gnb__list">
+          <li><a class="gnb__link nav-kitchen" href="index.html">주방</a></li>
+          <li><a class="gnb__link nav-living is-active" href="living.html" aria-current="page">거실</a></li>
+          <li><a class="gnb__link nav-recipe" href="recipe.html">레시피</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+  <div class="board">
+  <div class="game">
+      <section class="room living" aria-labelledby="living-title">
+        <h1 class="visually-hidden" id="living-title">알알이 거실</h1>
+        <input class="state-radio" id="channel-0" name="channel" type="radio" aria-label="채널 1 마늘조림" checked>
+        <input class="state-radio" id="channel-1" name="channel" type="radio" aria-label="채널 2 알알이 마늘">
+        <input class="state-radio" id="channel-2" name="channel" type="radio" aria-label="채널 3 보글보글">
+        <div class="stage">
+          <picture>
+            <source media="(orientation: portrait)" srcset="images/bg-living-mobile.webp">
+            <img class="stage-bg" src="images/bg-living.webp" alt="">
+          </picture>
+          <img class="sprite l-mom" src="images/mom-living.webp" alt="">
+          <img class="sprite l-garlic" src="images/garlic-sit.webp" alt="">
+          <div class="tv" role="group" aria-label="마늘조림 매거진">
+            <article class="channel channel-0">
+              <img class="tv-food" src="images/tv-ch1.webp" alt="간장 양념에 윤기 나게 조린 마늘조림 한 그릇">
+              <div class="tv-text"><p class="channel-number">CH 01 <span>오늘의 밥상</span></p><h2>마늘조림</h2><p class="tv-note">마늘 한 알에 간장 양념이 쏙. 따뜻한 밥에 올려 먹기 좋은 집 반찬이에요.</p></div>
+            </article>
+            <article class="channel channel-1">
+              <img class="tv-food" src="images/tv-ch2.webp" alt="도마 위의 통마늘과 깐마늘">
+              <div class="tv-text"><p class="channel-number">CH 02 <span>재료 이야기</span></p><h2>알알이 마늘</h2><p class="tv-note">생마늘은 알싸해요. 끓는 물에 살짝 데치면 매운맛이 한결 부드러워져요.</p></div>
+            </article>
+            <article class="channel channel-2">
+              <img class="tv-food" src="images/tv-ch3.webp" alt="간장 양념에 보글보글 끓는 마늘">
+              <div class="tv-text"><p class="channel-number">CH 03 <span>조리 이야기</span></p><h2>보글보글</h2><p class="tv-note">약불에서 천천히 조리면 하얀 마늘에 간장빛이 돌고 윤기가 나요.</p></div>
+            </article>
+            <div class="channel-controls" role="group" aria-label="TV 채널">
+              <label class="channel-dot dot-0" for="channel-0" title="마늘조림">1</label>
+              <label class="channel-dot dot-1" for="channel-1" title="알알이 마늘">2</label>
+              <label class="channel-dot dot-2" for="channel-2" title="보글보글">3</label>
+            </div>
+          </div>
+          <img class="sprite l-remote" src="images/remote.webp" alt="">
+          <label class="remote-hit remote-0" for="channel-1"><span class="scene-action"><img class="icon" src="images/icon-cursor.webp" alt="">채널 바꾸기</span></label>
+          <label class="remote-hit remote-1" for="channel-2"><span class="scene-action"><img class="icon" src="images/icon-cursor.webp" alt="">채널 바꾸기</span></label>
+          <label class="remote-hit remote-2" for="channel-0"><span class="scene-action"><img class="icon" src="images/icon-cursor.webp" alt="">채널 바꾸기</span></label>
+        </div>
+        <aside class="dialogue" aria-label="엄마의 대화"><span class="speaker">엄마</span>
+          <div class="line"><p>리모컨을 눌러 마늘조림 이야기를 만나 봐.</p><a class="next" href="recipe.html" title="레시피로 이동" aria-label="레시피로 이동"><span class="arrow" aria-hidden="true"></span><span class="visually-hidden">다음</span></a></div>
+        </aside>
+      </section>
+
+  </div>
+  </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="site-footer__logo">알알이</p>
+      <p class="site-footer__copy">엄마의 마늘조림 레시피 매거진 © 2026</p>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
