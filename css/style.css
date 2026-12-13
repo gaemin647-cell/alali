@@ -526,7 +526,7 @@ body { background: var(--game-panel); }
   word-break: keep-all;
 }
 .note-kicker { color: var(--game-orange-dark); font-weight: 800; }
-.cook-note h3 { margin: 0; font-family: var(--font-game); font-weight: 400; font-size: 1.45em; line-height: 1.4; }
+.cook-note h2 { margin: 0; font-family: var(--font-game); font-weight: 400; font-size: 1.45em; line-height: 1.4; }
 .cook-note p { margin: 0; }
 .note { display: none; }
 .cook:has(#sc-title:checked) .note-title,
